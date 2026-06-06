@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="description" content="Ứng dụng nhắc nhở uống nước thông minh - Theo dõi lượng nước, chăm sóc sức khỏe mỗi ngày">
+  <meta name="theme-color" content="#f0f8ff">
+  <title>💧 Nhắc Uống Nước</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💧</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Onboarding Overlay -->
+    <div id="onboarding-overlay" class="onboarding-overlay">
+      <div class="onboarding-card">
+        <div class="onboarding-progress">
+          <div class="progress-dot active" data-step="1"></div>
+          <div class="progress-dot" data-step="2"></div>
+          <div class="progress-dot" data-step="3"></div>
+        </div>
+        
+        <div class="onboarding-step active" id="onboarding-step-1">
+          <div class="onboarding-icon">👋</div>
+          <h2>Chào mừng bạn!</h2>
+          <p>Hãy để chúng tôi giúp bạn nhắc nhở uống nước mỗi ngày. Đầu tiên, hãy chọn giới tính của bạn:</p>
+          <div class="gender-selector-onboarding">
+            <button class="onb-btn active" data-gender="male">👨 Nam</button>
+            <button class="onb-btn" data-gender="female">👩 Nữ</button>
+            <button class="onb-btn" data-gender="other">✨ Khác</button>
+          </div>
+          <button class="btn btn--primary onb-next-btn" style="margin-top: 24px; width: 100%;">Tiếp tục</button>
+        </div>
+
+        <div class="onboarding-step" id="onboarding-step-2">
+          <div class="onboarding-icon">⚖️</div>
+          <h2>Thông số sức khỏe</h2>
+          <p>Nhập thông tin để tính lượng nước phù hợp nhất:</p>
+          <div class="form-group" style="text-align: left;">
+            <label class="form-label">Cân nặng (kg)</label>
+            <input type="number" id="onb-weight" class="form-input" value="60" min="30" max="200">
+          </div>
+          <div class="form-group" style="text-align: left;">
+            <label class="form-label">Mức độ vận động</label>
+            <div class="activity-selector-onboarding">
+              <button class="onb-btn active" data-activity="low">🛋️ Ít vận động</button>
+              <button class="onb-btn" data-activity="medium">🚶 Vừa phải</button>
+              <button class="onb-btn" data-activity="high">🏃 Vận động nhiều</button>
+            </div>
+          </div>
+          <button class="btn btn--primary onb-next-btn" style="margin-top: 24px; width: 100%;">Tính lượng nước</button>
+        </div>
+
+        <div class="onboarding-step" id="onboarding-step-3">
+          <div class="onboarding-icon">💧</div>
+          <h2>Mục tiêu khuyên dùng</h2>
+          <p>Dựa trên thông tin của bạn, lượng nước khuyến nghị hàng ngày là:</p>
+          <div class="calculated-water-onboarding">
+            <span id="onb-calculated-val">2000</span> ml
+          </div>
+          <p class="onboarding-subtext">Bạn có thể điều chỉnh lại lượng nước này trong phần Cài đặt bất cứ lúc nào.</p>
+          <button class="btn btn--primary onb-finish-btn" style="margin-top: 24px; width: 100%;">Bắt đầu ngay</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notification-toast" class="toast"></div>
+
+    <div class="tabs-container">
+      <div id="tab-home" class="tab-content active"></div>
+      <div id="tab-history" class="tab-content"></div>
+      <div id="tab-drinks" class="tab-content"></div>
+      <div id="tab-plant" class="tab-content"></div>
+      <div id="tab-settings" class="tab-content"></div>
+    </div>
+
+    <nav id="bottom-nav">
+      <button class="nav-btn active" data-tab="home">
+        <span class="nav-icon">💧</span>
+        <span class="nav-label">Trang chủ</span>
+      </button>
+      <button class="nav-btn" data-tab="history">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Lịch sử</span>
+      </button>
+      <button class="nav-btn" data-tab="drinks">
+        <span class="nav-icon">🥤</span>
+        <span class="nav-label">Đồ uống</span>
+      </button>
+      <button class="nav-btn" data-tab="plant">
+        <span class="nav-icon">🌱</span>
+        <span class="nav-label">Cây</span>
+      </button>
+      <button class="nav-btn" data-tab="settings">
+        <span class="nav-icon">⚙️</span>
+        <span class="nav-label">Cài đặt</span>
+      </button>
+    </nav>
+
+    <div id="modal-overlay" class="modal-overlay">
+      <div id="modal-content" class="modal-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
